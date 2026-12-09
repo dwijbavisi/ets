@@ -1,0 +1,45 @@
+{
+    "name": "@crabwire/ets.js",
+    "version": "0.1.0",
+    "description": "An Entity Type Subsystem where everything is an `Entity`.",
+    "homepage": "https://github.com/dwijbavisi/ets#readme",
+    "bugs": {
+        "url": "https://github.com/dwijbavisi/ets/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dwijbavisi/ets.git"
+    },
+    "license": "GPL-3.0-or-later",
+    "author": "Dwij Bavisi <dwij.bavisi@crabwire.net>",
+    "type": "module",
+    "main": "index.ts",
+    "module": "./dist/index.min.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.min.js",
+            "default": "./dist/index.min.js"
+        },
+        "./types": "./dist/index.d.ts"
+    },
+    "files": [
+        "dist",
+        "index.ts",
+        "readMe.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "build": "node scripts/build.ts",
+        "typecheck": "tsc --noEmit",
+        "test:unit": "node --test tests/*.test.ts",
+        "test:coverage": "node --test --experimental-test-coverage tests/*.test.ts",
+        "test": "tsc --noEmit && node --test --experimental-test-coverage tests/*.test.ts"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "esbuild": "^0.28.2",
+        "typescript": "^7.0.2"
+    }
+}
