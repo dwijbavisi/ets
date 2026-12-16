@@ -1,8 +1,14 @@
 /**
-  * Build script for `@crabwire/ets.js`.
+  * Build Script for `@crabwire/ets.js`
+  * @module scripts/build
   *
-  * Emits:
-  * - ESM JavaScript (`dist/index.min.js`)
+  * @author Dwij Bavisi <dwij.bavisi@crabwire.net>
+  * @license GPL-3.0-or-later
+  *
+  *
+  * @overview
+  * Emits the distributable package artifacts into `dist/`:
+  * - Minified ESM JavaScript (`dist/index.min.js`)
   * - TypeScript declarations (`dist/index.d.ts`)
   */
 
@@ -33,40 +39,28 @@ async function runBuild(): Promise<void> {
         target: 'esnext',
         format: 'esm',
         minify: true,
+        treeShaking: true,
+        legalComments: 'none',
+        drop: ['debugger'],
+        banner: {
+            js: '/*! @crabwire/ets.js | GPL-3.0-or-later */',
+        },
         sourcemap: false,
         outfile: join(outDir, 'index.min.js'),
         logLevel: 'info',
     });
 
-    const tscBinary: string = process.platform === 'win32'
-        ? join('node_modules', '.bin', 'tsc.cmd')
-        : join('node_modules', '.bin', 'tsc');
+    const tscScript: string = join('node_modules', 'typescript', 'bin', 'tsc');
 
     execFileSync(
-        tscBinary,
+        process.execPath,
         [
-            'index.ts',
-            '--ignoreConfig',
-            '--declaration',
-            '--emitDeclarationOnly',
-            '--outDir',
-            outDir,
-            '--strict',
-            '--noUncheckedIndexedAccess',
-            '--erasableSyntaxOnly',
-            '--target',
-            'ESNext',
-            '--module',
-            'NodeNext',
-            '--moduleResolution',
-            'NodeNext',
-            '--skipLibCheck',
-            '--types',
-            'node',
+            tscScript,
+            '--project',
+            'tsconfig.build.json',
         ],
         {
             stdio: 'inherit',
-            shell: process.platform === 'win32',
         },
     );
 }

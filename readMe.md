@@ -1,2 +1,2 @@
 # ets
-An Entity Type Subsystem where everything is an `Entity`.
+An Entity Type Subsystem (ETS) where everything is an `Entity`.
